@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  gestor-db:
+    image: mysql:8.0
+    container_name: gestor-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: GestorActDiarias
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./Scripts/script.sql:/docker-entrypoint-initdb.d/script.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gestor-network
+
+  # .NET Core API
+  gestor-api:
+    image: gestor-api:latest
+    container_name: gestor-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "server=gestor-db;port=3306;database=GestorActDiarias;user=root;password=root;"
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+    depends_on:
+      gestor-db:
+        condition: service_healthy
+    networks:
+      - gestor-network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  gestor-network:
+    driver: bridge

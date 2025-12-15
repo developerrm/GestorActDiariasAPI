@@ -1,0 +1,32 @@
+## Visual Studio
+.vs/
+.vscode/
+*.user
+*.sln.iml
+
+## Build results
+bin/
+obj/
+packages/
+
+## Dependencies
+node_modules/
+
+## Environment files
+appsettings.local.json
+
+## IDE
+*.suo
+*.sln.iml
+.idea/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Logs
+logs/
+*.log
+
+## Migrations backup
+Migrations/Snapshots/
