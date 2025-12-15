@@ -9,7 +9,7 @@ Aplicación API REST para gestionar actividades diarias, desarrollada con **ASP.
 - **Visual Studio 2022** o **Visual Studio Code**
 - **Git** (opcional)
 
-## 🚀 Instalación y Configuración
+## 🚀 Instalaci��n y Configuración
 
 ### 1. Clonar o descargar el proyecto
 
@@ -249,7 +249,7 @@ GestorActDiariasAPI/
 └── GestorActDiariasAPI.csproj  # Archivo de proyecto
 ```
 
-## 🗄️ Estructura de Base de Datos
+## 🗄�?Estructura de Base de Datos
 
 ### Tabla: Activities
 
@@ -320,7 +320,7 @@ La API incluye Swagger para documentación interactiva:
 - **URL**: `http://localhost:5000/swagger`
 - Puedes probar todos los endpoints directamente desde la interfaz web
 
-## 🛠️ Desarrollo
+## 🛠�?Desarrollo
 
 ### Agregar una nueva migración
 
@@ -375,10 +375,12 @@ Los logs mostrarán la cadena de conexión en modo Development.
 
 Este proyecto es parte del curso de generación de código.
 
-## 👨‍💻 Autor
+## 👨‍�?Autor
 
 Generado automáticamente para el curso de generación de código.
 
 ---
 
 **¿Preguntas o problemas?** Revisa los logs y asegúrate de que MySQL está ejecutándose correctamente.
+##Descomprimir este archivo fuera de la carpeta del proyecto
+CursoGeneracionCodigo.rar

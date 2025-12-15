@@ -30,10 +30,10 @@ services:
       dockerfile: Dockerfile.dev
     environment:
       ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5000
       ConnectionStrings__DefaultConnection: "server=gestor-db;port=3306;database=GestorActDiarias;user=root;password=root;"
     ports:
       - "5000:5000"
-      - "5001:5001"
     volumes:
       - .:/app
       - /app/bin

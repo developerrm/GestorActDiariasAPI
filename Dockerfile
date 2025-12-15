@@ -20,7 +20,7 @@ WORKDIR /app
 COPY --from=build /app/out .
 
 # Exponer puertos
-EXPOSE 5000 5001
+EXPOSE 5000
 
 # Healthcheck
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \

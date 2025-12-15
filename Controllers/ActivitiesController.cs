@@ -18,6 +18,16 @@ namespace GestorActDiariasAPI.Controllers
         }
 
         /// <summary>
+        /// Health check endpoint para Docker
+        /// </summary>
+        [HttpGet("/health")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public ActionResult HealthCheck()
+        {
+            return Ok(new { status = "healthy", timestamp = DateTime.UtcNow });
+        }
+
+        /// <summary>
         /// Obtiene todas las actividades
         /// </summary>
         /// <returns>Lista de todas las actividades ordenadas por fecha descendente</returns>
@@ -29,7 +39,7 @@ namespace GestorActDiariasAPI.Controllers
             try
             {
                 var activities = await _activityService.GetAllActivitiesAsync();
-                return Ok(activities);
+                 return Ok(activities);
             }
             catch (Exception ex)
             {

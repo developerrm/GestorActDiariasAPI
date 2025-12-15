@@ -10,7 +10,7 @@ RUN dotnet restore
 COPY . .
 
 # Exponer puertos
-EXPOSE 5000 5001
+EXPOSE 5000
 
 # Ejecutar aplicación en modo desarrollo
-ENTRYPOINT ["dotnet", "run", "--urls", "http://0.0.0.0:5000;https://0.0.0.0:5001"]
+ENTRYPOINT ["dotnet", "run", "--urls", "http://0.0.0.0:5000"]
